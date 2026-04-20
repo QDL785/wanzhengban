@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>汉桥西语 - 超市购物 | 慢速双语朗读 + 语法仿写 + 贪吃蛇闯关</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            color: #1a2c3e;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        header {
+            background: #1e4a76;
+            color: white;
+            border-radius: 0 0 1.5rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+        .logo p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+        nav ul {
+            display: flex;
+            gap: 1.2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 0.8rem;
+            border-radius: 2rem;
+            transition: background 0.2s;
+        }
+        nav a:hover, nav a.active {
+            background: #f4a261;
+            color: #1a2c3e;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .active-page {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf2;
+        }
+        .section-title {
+            font-size: 1.6rem;
+            border-left: 5px solid #1e4a76;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+            color: #1e4a76;
+            font-weight: 600;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .dialogue-line {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px dashed #dce5ec;
+        }
+        .dialogue-text {
+            flex: 1;
+            min-width: 180px;
+        }
+        .dialogue-chinese {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1a2c3e;
+            line-height: 1.45;
+        }
+        .dialogue-spanish {
+            font-size: 0.85rem;
+            color: #d97706;
+            margin-top: 0.2rem;
+        }
+        .dialogue-audio-btn {
+            background: #eef2ff;
+            border: none;
+            border-radius: 2rem;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            flex-shrink: 0;
+            align-self: center;
+        }
+        .dialogue-audio-btn:hover {
+            background: #1e4a76;
+            color: white;
+        }
+        .vocab-notes {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 1rem;
+            border: 1px solid #e2edf2;
+        }
+        .vocab-notes-title {
+            font-weight: 700;
+            color: #1e4a76;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .vocab-note-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1rem;
+        }
+        .vocab-note-item {
+            background: white;
+            padding: 0.2rem 0.7rem;
+            border-radius: 1.5rem;
+            font-size: 0.8rem;
+            border: 1px solid #dce5ec;
+            color: #2c3e50;
+        }
+        .vocab-note-item strong {
+            color: #1e4a76;
+            font-weight: 600;
+        }
+        .grammar-practice-card {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 1rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2edf2;
+        }
+        .grammar-pattern {
+            font-weight: 700;
+            color: #1e4a76;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            border-bottom: 2px solid #1e4a76;
+            display: inline-block;
+            padding-bottom: 0.2rem;
+        }
+        .grammar-example {
+            background: white;
+            padding: 0.6rem;
+            border-radius: 0.75rem;
+            margin: 0.6rem 0;
+            font-size: 0.9rem;
+            border-left: 3px solid #d97706;
+        }
+        .grammar-explanation {
+            font-size: 0.8rem;
+            color: #4b5563;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+        .imitation-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e4a76;
+            margin: 0.5rem 0 0.3rem 0;
+        }
+        .imitation-input {
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.85rem;
+            resize: vertical;
+            font-family: inherit;
+        }
+        .imitation-input:focus {
+            outline: none;
+            border-color: #1e4a76;
+            box-shadow: 0 0 0 2px rgba(30,74,118,0.1);
+        }
+        .grammar-feedback {
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+            color: #2c7a4d;
+        }
+        .btn-small {
+            background: #e2edf2;
+            border: none;
+            padding: 0.2rem 0.6rem;
+            border-radius: 1rem;
+            font-size: 0.7rem;
+            cursor: pointer;
+            margin-top: 0.4rem;
+            margin-right: 0.3rem;
+        }
+        .vocab-card {
+            background: #ffffff;
+            border-radius: 1.25rem;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #dce5ec;
+        }
+        .vocab-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+        }
+        .vocab-word {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1e4a76;
+        }
+        .vocab-pinyin {
+            font-size: 1rem;
+            color: #d97706;
+        }
+        .vocab-trans {
+            font-size: 1rem;
+            margin: 0.5rem 0;
+            font-weight: 500;
+            color: #4b5563;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+        }
+        .pronounce-btn, .spanish-btn {
+            background: #1e4a76;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.9rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.75rem;
+        }
+        .spanish-btn {
+            background: #2c7a4d;
+        }
+        .pronounce-btn:hover {
+            background: #f4a261;
+            color: #1a2c3e;
+        }
+        .spanish-btn:hover {
+            background: #1f5e3a;
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: #1a2c3e;
+        }
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .video-fallback {
+            background: #eef2ff;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-top: 0.5rem;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .gallery-card-click {
+            text-decoration: none;
+            transition: transform 0.2s;
+            display: block;
+            cursor: pointer;
+            background: #fff;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 180px;
+            border: 1px solid #e2edf2;
+        }
+        .gallery-card-click:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .gallery-img-card {
+            width: 100%;
+        }
+        .gallery-img-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-img-caption {
+            text-align: center;
+            padding: 0.5rem;
+            background: #f8fafc;
+            font-weight: 600;
+            color: #1e4a76;
+            font-size: 0.9rem;
+        }
+        .grammar-box {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid #1e4a76;
+        }
+        .grammar-box p {
+            margin: 0.6rem 0;
+        }
+        .grammar-box .example {
+            font-family: monospace;
+            background: #ffffff;
+            padding: 0.3rem 0.7rem;
+            border-radius: 1rem;
+            display: inline-block;
+            margin-top: 0.2rem;
+            font-size: 0.85rem;
+            border: 1px solid #e2edf2;
+        }
+        .price-tag {
+            background: #eef2ff;
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            margin: 0.5rem 0;
+            color: #1e4a76;
+        }
+        .audio-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        .btn-pause {
+            background: #d97706;
+        }
+
+        /* 贪吃蛇游戏样式 */
+        .snake-game-container {
+            background: #e6f7ff;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 3rem;
+        }
+        .game-stats {
+            display: flex;
+            gap: 1.5rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .game-buttons {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .game-canvas-wrapper {
+            background: #b0d4e8;
+            border-radius: 1.5rem;
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        canvas {
+            background: #d9f0fa;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            height: auto;
+            cursor: pointer;
+            max-width: 700px;
+        }
+        .level-message {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+            color: #1e4a76;
+        }
+        .music-control {
+            background: #f0f4f8;
+            border-radius: 2rem;
+            padding: 0.2rem 0.6rem;
+        }
+        .start-game-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(30,74,118,0.95);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 3rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+        }
+        .start-game-overlay:hover {
+            background: #f4a261;
+            color: #1a2c3e;
+            transform: translate(-50%, -50%) scale(1.02);
+        }
+        .direction-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 1rem;
+            gap: 0.5rem;
+        }
+        .direction-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .dir-btn {
+            background: #1e4a76;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 0.5rem 1.2rem;
+            border-radius: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: 0.1s;
+            min-width: 70px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .dir-btn:active {
+            background: #f4a261;
+            transform: scale(0.96);
+        }
+        /* 模态框样式 (超市分区弹窗) */
+        .external-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .external-modal-content {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 0.8rem;
+            max-width: 95%;
+            width: 1100px;
+            height: 85%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+        }
+        .external-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #e2edf2;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .external-modal-header h3 {
+            color: #1e4a76;
+            font-size: 1.2rem;
+        }
+        .btn-return {
+            background: #1e4a76;
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-return:hover {
+            background: #d97706;
+        }
+        .external-iframe {
+            flex: 1;
+            width: 100%;
+            border: none;
+            border-radius: 0.8rem;
+            background: #f8fafc;
+        }
+        .close-modal-icon {
+            font-size: 28px;
+            cursor: pointer;
+            color: #888;
+            padding: 0 8px;
+        }
+        .close-modal-icon:hover {
+            color: #d97706;
+        }
+        @media (max-width: 760px) {
+            .container {
+                padding: 0.8rem;
+            }
+            .logo h1 {
+                font-size: 1.4rem;
+            }
+            .gallery-card-click {
+                max-width: 140px;
+            }
+            .external-modal-content {
+                width: 98%;
+                height: 90%;
+            }
+            .game-stats {
+                font-size: 1rem;
+                gap: 0.8rem;
+            }
+            .dir-btn {
+                font-size: 1.4rem;
+                padding: 0.4rem 1rem;
+                min-width: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <h1>🛒 汉桥西语 · 超市购物</h1>
+            <p>Compras en el supermercado | 慢速双语朗读 + 语法仿写 + 贪吃蛇闯关</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" data-page="home" class="nav-link active">🏠 首页</a></li>
+                <li><a href="#" data-page="vocab" class="nav-link">📖 生词学习</a></li>
+                <li><a href="#" data-page="video" class="nav-link">🎬 情景对话</a></li>
+                <li><a href="#" data-page="snake" class="nav-link">🐍 趣味练习</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- 首页模块 -->
+    <div id="home-page" class="page active-page">
+        <div class="card">
+            <h2 class="section-title">🛍️ 课文：周末去超市 (Texto: Vamos al supermercado el fin de semana)</h2>
+            <div class="grid-2" style="margin-bottom: 0.5rem;">
+                <div id="dialogueContainer"></div>
+                <div>
+                    <img src="超市展示.jpeg" alt="超市展示" style="width:100%; border-radius: 1rem; object-fit: cover;" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 240\'%3E%3Crect width=\'400\' height=\'240\' fill=\'%231e4a76\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' font-size=\'28\' fill=\'white\' text-anchor=\'middle\' dy=\'.3em\'%3E🛒 超市%3C/text%3E%3C/svg%3E';">
+                    <div class="vocab-notes">
+                        <div class="vocab-notes-title">📖 课文中重点生词 / Vocabulario clave del texto</div>
+                        <div class="vocab-note-list" id="vocabNoteList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <h2 class="section-title">📚 本课语法点 (Gramática)</h2>
+            <div class="grammar-box">
+                <p>🔹 <strong>1. “有…有…还有” 表示并列列举</strong><br>
+                <span class="example">📝 超市里有水果区，有蔬菜区，还有家电区。</span></p>
+                <p>🔹 <strong>2. “很 / 非常 + 形容词” 表示程度</strong><br>
+                <span class="example">📝 这里的水果很新鲜，蔬菜也很便宜。</span></p>
+                <p>🔹 <strong>3. “要 + 物品” 表示想要购买</strong><br>
+                <span class="example">📝 我要买水果和蔬菜。</span></p>
+            </div>
+        </div>
+        <!-- 超市分区：点击后模态框打开外部链接，右上角有返回按钮 -->
+        <div class="card">
+            <h3 class="section-title">📸 超市分区 (Secciones del supermercado)</h3>
+            <div class="gallery">
+                <div class="gallery-card-click" data-url="https://qdl785.github.io/shuiguo/" data-title="🍎 水果区 / Frutas">
+                    <div class="gallery-img-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Crect width='200' height='120' fill='%23f97316'/%3E%3Ctext x='50%25' y='50%25' fill='white' text-anchor='middle' dy='.3em' font-size='26'%3E🍎%3C/text%3E%3C/svg%3E" alt="水果区"><div class="gallery-img-caption">🍎 水果区 / Frutas</div></div>
+                </div>
+                <div class="gallery-card-click" data-url="https://qdl785.github.io/shucai/" data-title="🥬 蔬菜区 / Verduras">
+                    <div class="gallery-img-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Crect width='200' height='120' fill='%2310b981'/%3E%3Ctext x='50%25' y='50%25' fill='white' text-anchor='middle' dy='.3em' font-size='26'%3E🥬%3C/text%3E%3C/svg%3E" alt="蔬菜区"><div class="gallery-img-caption">🥬 蔬菜区 / Verduras</div></div>
+                </div>
+                <div class="gallery-card-click" data-url="https://qdl785.github.io/jiadian/" data-title="📺 家电区 / Electrodomésticos">
+                    <div class="gallery-img-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Crect width='200' height='120' fill='%233b82f6'/%3E%3Ctext x='50%25' y='50%25' fill='white' text-anchor='middle' dy='.3em' font-size='26'%3E📺%3C/text%3E%3C/svg%3E" alt="家电区"><div class="gallery-img-caption">📺 家电区 / Electrodomésticos</div></div>
+                </div>
+            </div>
+            <p style="margin-top: 0.8rem; text-align: center; color: #d97706; font-size: 0.8rem;">💡 Haz clic en la imagen para ver el contenido. Botón "Volver" para cerrar.</p>
+        </div>
+        <div class="card">
+            <h3>🎧 课文跟读音频 / Audio del texto</h3>
+            <div class="audio-control">
+                <audio id="textAudio" controls style="flex:1; min-width: 200px;"></audio>
+                <button id="pauseAudioBtn" class="btn-pause">⏸️ 暂停</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 生词页面 -->
+    <div id="vocab-page" class="page">
+        <div class="card">
+            <h2 class="section-title">📖 核心生词 · Vocabulario esencial</h2>
+            <p style="margin-bottom: 1rem; background: #eef2ff; padding: 0.4rem 0.8rem; border-radius: 1rem; font-size: 0.85rem;">🎧 点击「中文朗读」听慢速发音 ｜ 点击「西语朗读」听西班牙语</p>
+            <div class="grid-3" id="vocabList"></div>
+        </div>
+        <div class="card">
+            <h3 class="section-title">📝 语法练习区 / Ejercicios de gramática</h3>
+            <div class="grid-3" id="grammarExercises"></div>
+            <p style="margin-top: 1rem; font-size: 0.75rem; color: #6c757d; text-align: center;">💡 点击“显示范例”可随机查看三个不同范例之一，帮助你仿写句子。</p>
+        </div>
+    </div>
+
+    <!-- 情景对话视频页面 -->
+    <div id="video-page" class="page">
+        <div class="card">
+            <h2 class="section-title">🎬 情景对话视频 · 超市购物 / Diálogo en video</h2>
+            <div class="video-wrapper">
+                <video id="superVideo" controls poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%23333'/%3E%3Ctext x='50%25' y='50%25' fill='%23f4a261' text-anchor='middle' dy='.3em'%3E🎬 超市对话%3C/text%3E%3C/svg%3E">
+                    <source src="情景对话视频.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-fallback" id="videoFallbackMsg" style="display:none;">⚠️ 视频文件“情景对话视频.mp4”未找到，请检查文件路径。</div>
+        </div>
+    </div>
+
+    <!-- 贪吃蛇趣味练习页面 -->
+    <div id="snake-page" class="page">
+        <div class="card snake-game-container">
+            <div class="game-header">
+                <div class="game-stats">
+                    <span>🍎 得分: <span id="scoreValue">0</span> / <span id="targetScore">7</span></span>
+                    <span>🎮 关卡: <span id="levelValue">1</span> / 3</span>
+                </div>
+                <div class="game-buttons">
+                    <button id="restartGameBtn">🔄 重来</button>
+                    <button id="continueGameBtn" style="background:#2c7a4d;">▶ 继续游戏</button>
+                    <div class="music-control">
+                        <button id="toggleMusicBtn">🔊 音乐开关</button>
+                    </div>
+                </div>
+            </div>
+            <div class="level-message" id="levelMessage">第一关：水果单词</div>
+            <div class="game-canvas-wrapper" id="canvasWrapper">
+                <canvas id="snakeCanvas" width="700" height="700" style="width:100%; height:auto; max-width:700px; aspect-ratio:1/1"></canvas>
+                <button id="startGameBtn" class="start-game-overlay">🎮 开始游戏</button>
+            </div>
+            <div class="direction-panel">
+                <div class="direction-row">
+                    <button class="dir-btn" data-dir="UP">▲ 上</button>
+                </div>
+                <div class="direction-row">
+                    <button class="dir-btn" data-dir="LEFT">◀ 左</button>
+                    <button class="dir-btn" data-dir="DOWN">▼ 下</button>
+                    <button class="dir-btn" data-dir="RIGHT">▶ 右</button>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 0.8rem; font-size:0.8rem; color:#1e4a76;">🐍 使用键盘方向键 或 点击方向按钮控制小蛇，吃掉正确的单词！</div>
+        </div>
+    </div>
+</main>
+
+<!-- 超市分区模态框（带返回按钮） -->
+<div id="externalModal" class="external-modal">
+    <div class="external-modal-content">
+        <div class="external-modal-header">
+            <h3 id="externalModalTitle">分区内容</h3>
+            <div style="display: flex; gap: 0.8rem; align-items: center;">
+                <button id="externalModalReturnBtn" class="btn-return">🔙 返回 / Volver</button>
+                <span class="close-modal-icon" id="closeExternalModalBtn">&times;</span>
+            </div>
+        </div>
+        <iframe id="externalIframe" class="external-iframe" title="外部超市分区" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals"></iframe>
+    </div>
+</div>
+
+<script>
+    // ======================== 语音朗读（兼容移动端） ========================
+    function speakChineseSlow(text) {
+        if (!window.speechSynthesis) { alert("您的浏览器不支持语音朗读，请升级或更换浏览器。"); return; }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-CN';
+        utterance.rate = 0.8;
+        utterance.pitch = 1.05;
+        utterance.volume = 1;
+        window.speechSynthesis.speak(utterance);
+    }
+    function speakSpanish(text) {
+        if (!window.speechSynthesis) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'es-ES';
+        utterance.rate = 0.8;
+        utterance.pitch = 1.0;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // 课文对话数据
+    const dialogues = [
+        { chn: "周末你有空吗？我们一起去超市买东西吧。", esp: "¿Tienes tiempo libre el fin de semana? Vamos juntos al supermercado a comprar cosas." },
+        { chn: "好啊，我知道一个大超市，里面有很多分区。", esp: "¡Bien! Conozco un supermercado grande, tiene muchas secciones." },
+        { chn: "真的吗？都有什么区？", esp: "¿De verdad? ¿Qué secciones tiene?" },
+        { chn: "有水果区，有蔬菜区，还有家电区，特别方便。", esp: "Tiene sección de frutas, sección de verduras y también sección de electrodomésticos. Es muy conveniente." },
+        { chn: "太好了！这里的水果很新鲜，蔬菜也很便宜。", esp: "¡Qué bien! Las frutas aquí son muy frescas, las verduras también son muy baratas." },
+        { chn: "家电有的贵，有的便宜，我们可以慢慢看。", esp: "Algunos electrodomésticos son caros, otros son baratos. Podemos mirar con calma." },
+        { chn: "我要买水果和蔬菜，你想买什么？", esp: "Voy a comprar frutas y verduras. ¿Tú qué quieres comprar?" },
+        { chn: "我也要买新鲜的水果。", esp: "Yo también quiero comprar frutas frescas." },
+        { chn: "那我们一起去吧。", esp: "Entonces vamos juntos." }
+    ];
+    const vocabData = [
+        { word: "超市", pinyin: "chāoshì", trans: "supermercado", spanish: "supermercado", phrase: "去超市买东西" },
+        { word: "东西", pinyin: "dōngxi", trans: "cosas", spanish: "cosas", phrase: "买很多东西" },
+        { word: "买", pinyin: "mǎi", trans: "comprar", spanish: "comprar", phrase: "我要买水果" },
+        { word: "便宜", pinyin: "piányi", trans: "barato/a", spanish: "barato", phrase: "蔬菜很便宜" },
+        { word: "贵", pinyin: "guì", trans: "caro/a", spanish: "caro", phrase: "家电有的贵" },
+        { word: "分区", pinyin: "fēnqū", trans: "sección", spanish: "sección", phrase: "超市有很多分区" },
+        { word: "水果", pinyin: "shuǐguǒ", trans: "frutas", spanish: "frutas", phrase: "新鲜水果" },
+        { word: "蔬菜", pinyin: "shūcài", trans: "verduras", spanish: "verduras", phrase: "有机蔬菜" },
+        { word: "家电", pinyin: "jiādiàn", trans: "electrodomésticos", spanish: "electrodomésticos", phrase: "家电区" },
+        { word: "新鲜", pinyin: "xīnxiān", trans: "fresco/a", spanish: "fresco", phrase: "水果很新鲜" }
+    ];
+    const grammarExamples = {
+        pattern1: ["我的书包里有课本，有练习本，还有字典。","公园里有老人散步，有小孩玩耍，还有年轻人跑步。","图书馆里有中文书，有英文书，还有西班牙语杂志。"],
+        pattern2: ["这个苹果非常甜，那个西瓜很便宜。","今天的天气很晴朗，阳光也非常温暖。","他的汉语很流利，发音也非常标准。"],
+        pattern3: ["我要买一杯牛奶和一个面包。","她想买一件漂亮的连衣裙和一双鞋子。","他们打算买一台新电脑和一部手机。"]
+    };
+
+    function renderDialogue() { let c=document.getElementById('dialogueContainer'); if(c) c.innerHTML=dialogues.map((d,idx)=>`<div class="dialogue-line"><div class="dialogue-text"><div class="dialogue-chinese"><strong>${idx%2===0?'A:':'B:'}</strong> ${d.chn}</div><div class="dialogue-spanish">${d.esp}</div></div><button class="dialogue-audio-btn" data-chinese="${d.chn.replace(/"/g, '&quot;')}">🔊 朗读本句</button></div>`).join(''); document.querySelectorAll('.dialogue-audio-btn').forEach(btn=>btn.addEventListener('click',()=>speakChineseSlow(btn.getAttribute('data-chinese')))); }
+    function renderVocabNoteList() { let container=document.getElementById('vocabNoteList'); if(container) container.innerHTML=vocabData.map(v=>`<span class="vocab-note-item"><strong>${v.word}</strong> (${v.pinyin}) — ${v.trans}</span>`).join(''); }
+    function renderVocabCards() { let container=document.getElementById('vocabList'); if(container) container.innerHTML=vocabData.map(item=>`<div class="vocab-card"><div class="vocab-word">${item.word}</div><div class="vocab-pinyin">${item.pinyin}</div><div class="vocab-trans">${item.trans}</div><div class="price-tag">📌 ${item.phrase}</div><div class="btn-group"><button class="pronounce-btn" data-word="${item.word}">🔊 中文朗读</button><button class="spanish-btn" data-spanish="${item.spanish}">🇪🇸 西语朗读</button></div></div>`).join(''); document.querySelectorAll('.pronounce-btn').forEach(btn=>btn.addEventListener('click',()=>speakChineseSlow(btn.getAttribute('data-word')))); document.querySelectorAll('.spanish-btn').forEach(btn=>btn.addEventListener('click',()=>speakSpanish(btn.getAttribute('data-spanish')))); }
+    function renderGrammarExercises() { let exs=[{pattern:"① 有…有…还有 (enumerar)",example:"超市里有水果区，有蔬菜区，还有家电区。",examplesArr:grammarExamples.pattern1},{pattern:"② 很 / 非常 + 形容词 (muy + adj.)",example:"这里的水果很新鲜，蔬菜也很便宜。",examplesArr:grammarExamples.pattern2},{pattern:"③ 要 + 物品 (querer + objeto)",example:"我要买水果和蔬菜。",examplesArr:grammarExamples.pattern3}]; let container=document.getElementById('grammarExercises'); container.innerHTML=exs.map((ex,idx)=>`<div class="grammar-practice-card"><div class="grammar-pattern">${ex.pattern}</div><div class="grammar-example">📌 ${ex.example}</div><div class="grammar-explanation">${idx===0?"用来说明一个地方或事物包含多种类别。Estructura: Lugar + 有 + A，有 + B，还有 + C":(idx===1?"“很/非常”放在形容词前表示程度高。Sujeto + 很/非常 + adjetivo":"购物场景中，“要”直接加物品表示想买。Sujeto + 要 + (买) + objeto")}</div><div class="imitation-title">✍️ 仿写练习：</div><textarea class="imitation-input" rows="2" placeholder="请仿写一个句子..."></textarea><button class="btn-small show-example-btn" data-examples='${JSON.stringify(ex.examplesArr)}'>📋 显示范例</button><div class="grammar-feedback"></div></div>`).join(''); document.querySelectorAll('.show-example-btn').forEach(btn=>btn.addEventListener('click',(e)=>{let card=btn.closest('.grammar-practice-card'); let ta=card.querySelector('.imitation-input'); let arr=JSON.parse(btn.getAttribute('data-examples')); let rand=arr[Math.floor(Math.random()*arr.length)]; ta.value=rand; let fb=card.querySelector('.grammar-feedback'); fb.innerHTML='✨ 已随机填入一个范例，你可以修改创造自己的句子！'; setTimeout(()=>fb.innerHTML='',2500);})); }
+
+    // 超市分区模态框逻辑（完全保留，未改变）
+    const externalModal = document.getElementById('externalModal');
+    const externalIframe = document.getElementById('externalIframe');
+    const externalModalTitle = document.getElementById('externalModalTitle');
+    function openExternalModal(url, title) { externalIframe.src = url; externalModalTitle.innerText = title; externalModal.style.display = 'flex'; }
+    function closeExternalModal() { externalModal.style.display = 'none'; externalIframe.src = ''; }
+    document.getElementById('closeExternalModalBtn')?.addEventListener('click', closeExternalModal);
+    document.getElementById('externalModalReturnBtn')?.addEventListener('click', closeExternalModal);
+    window.addEventListener('click', (e) => { if(e.target === externalModal) closeExternalModal(); });
+    function bindSectionCards() { document.querySelectorAll('.gallery-card-click').forEach(card => { card.addEventListener('click', (e) => { let url = card.getAttribute('data-url'), title = card.getAttribute('data-title'); if(url) openExternalModal(url, title); }); }); }
+
+    function initNavigation() {
+        let links = document.querySelectorAll('.nav-link');
+        let pages = { home: document.getElementById('home-page'), vocab: document.getElementById('vocab-page'), video: document.getElementById('video-page'), snake: document.getElementById('snake-page') };
+        function showPage(id) {
+            Object.values(pages).forEach(p => p?.classList.remove('active-page'));
+            if(pages[id]) pages[id].classList.add('active-page');
+            links.forEach(link => { if(link.getAttribute('data-page') === id) link.classList.add('active'); else link.classList.remove('active'); });
+            if(id === 'snake' && typeof initSnakeUI === 'function') setTimeout(() => { if(window.snakeUILoaded) return; initSnakeUI(); window.snakeUILoaded = true; }, 100);
+        }
+        links.forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); showPage(link.getAttribute('data-page')); }));
+    }
+    function initAudioControls() { let audio = document.getElementById('textAudio'), pauseBtn = document.getElementById('pauseAudioBtn'); if(audio && pauseBtn) { pauseBtn.addEventListener('click', () => audio.pause()); audio.src = "./教材语音MP3.mp3"; audio.addEventListener('error', () => { let msg = document.createElement('div'); msg.className = 'video-fallback'; msg.innerHTML = '🎙️ 音频文件“教材语音MP3.mp3”未找到'; audio.parentNode.parentNode.appendChild(msg); audio.style.display = 'none'; pauseBtn.style.display = 'none'; }); } }
+    function initVideo() { let video = document.getElementById('superVideo'); if(video) video.addEventListener('error', () => document.getElementById('videoFallbackMsg').style.display = 'block'); }
+
+    // ======================== 贪吃蛇游戏 (手机方向按钮 + 音乐) ========================
+    let snakeCanvas, ctx, moveInterval, snake, direction, nextDirection, currentWords, score, currentLevel, totalScoreNeeded=7, gameActive=false, levelCleared=false, gameWin=false;
+    let gridSize=20, cellSize=35;
+    let levelData = [
+        { name:"第一关：水果单词", correctWords:["苹果","香蕉","菠萝","橙子","梨","芒果","柠檬","葡萄"], wrongWords:["电脑","书本","汽车","房子"] },
+        { name:"第二关：蔬菜单词", correctWords:["玉米","胡萝卜","南瓜","辣椒","马铃薯","芹菜","番茄","洋葱"], wrongWords:["飞机","老虎","河流","石头"] },
+        { name:"第三关：家电单词", correctWords:["冰箱","吹风机","电饭煲","热水壶","电视","电风扇","烤箱","面包机"], wrongWords:["云朵","海洋","草原","沙漠"] }
+    ];
+    let bgMusic, eatSound;
+    let musicEnabled = true;
+    let gameStarted = false;
+
+    function initSnakeUI() {
+        snakeCanvas = document.getElementById('snakeCanvas');
+        ctx = snakeCanvas.getContext('2d');
+        snakeCanvas.width = gridSize * cellSize;
+        snakeCanvas.height = gridSize * cellSize;
+        bgMusic = new Audio(); bgMusic.loop = true; bgMusic.src = "贪吃蛇背景音乐.m4a"; bgMusic.volume = 0.25;
+        eatSound = new Audio(); eatSound.src = "https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"; eatSound.volume = 0.5;
+        const toggleBtn = document.getElementById('toggleMusicBtn');
+        toggleBtn.addEventListener('click', () => { musicEnabled = !musicEnabled; if(musicEnabled && gameStarted && gameActive) bgMusic.play().catch(e=>{}); else bgMusic.pause(); toggleBtn.innerText = musicEnabled ? "🔊 音乐开关" : "🔇 音乐开关"; });
+        const startBtn = document.getElementById('startGameBtn');
+        startBtn.addEventListener('click', () => { if(gameStarted) return; startBtn.style.display = 'none'; gameStarted = true; resetGameToLevel(1); if(musicEnabled) bgMusic.play().catch(e=>{}); });
+        document.getElementById('restartGameBtn').addEventListener('click', () => { if(confirm('重来会回到第一关，确定吗？')) { if(moveInterval) clearInterval(moveInterval); gameStarted = false; gameActive = false; document.getElementById('startGameBtn').style.display = 'block'; drawStaticPreview(); } });
+        document.getElementById('continueGameBtn').addEventListener('click', () => { if(!gameStarted) document.getElementById('startGameBtn').click(); else if(!gameActive && !gameWin && !levelCleared) resetGameToLevel(currentLevel); else if(levelCleared) resetGameToLevel(currentLevel); else if(gameWin && confirm('闯关成功！是否重新开始？')) resetGameToLevel(1); });
+        document.querySelectorAll('.dir-btn').forEach(btn => { btn.addEventListener('click', () => { if(!gameActive || !gameStarted) return; const dir = btn.getAttribute('data-dir'); if(dir === 'UP' && direction !== 'DOWN') nextDirection = 'UP'; else if(dir === 'DOWN' && direction !== 'UP') nextDirection = 'DOWN'; else if(dir === 'LEFT' && direction !== 'RIGHT') nextDirection = 'LEFT'; else if(dir === 'RIGHT' && direction !== 'LEFT') nextDirection = 'RIGHT'; }); });
+        drawStaticPreview();
+    }
+    function drawStaticPreview() { if(!ctx) return; ctx.clearRect(0,0,snakeCanvas.width,snakeCanvas.height); ctx.strokeStyle = '#aad4e8'; for(let i=0;i<=gridSize;i++){ ctx.beginPath(); ctx.moveTo(i*cellSize,0); ctx.lineTo(i*cellSize,snakeCanvas.height); ctx.stroke(); ctx.moveTo(0,i*cellSize); ctx.lineTo(snakeCanvas.width,i*cellSize); ctx.stroke(); } let previewData = levelData[0]; let allPreview = []; previewData.correctWords.forEach(w => allPreview.push({word:w, type:'correct'})); previewData.wrongWords.forEach(w => allPreview.push({word:w, type:'wrong'})); let placed = [], occupied = []; for(let w of allPreview.slice(0,12)) { let x,y,found=false; for(let attempt=0;attempt<100;attempt++){ x=Math.floor(Math.random()*gridSize); y=Math.floor(Math.random()*gridSize); let key=`${x},${y}`; if(!occupied.includes(key)){ found=true; occupied.push(key); break; } } if(found) placed.push({...w, x, y}); } placed.forEach(f => { ctx.fillStyle = '#ffffff'; ctx.fillRect(f.x*cellSize, f.y*cellSize, cellSize-1, cellSize-1); ctx.strokeStyle = '#1e4a76'; ctx.strokeRect(f.x*cellSize, f.y*cellSize, cellSize-1, cellSize-1); ctx.fillStyle = '#1e4a76'; ctx.font = `${cellSize*0.4}px "PingFang SC"`; ctx.fillText(f.word, f.x*cellSize+5, f.y*cellSize+cellSize*0.65); }); let previewSnake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}]; previewSnake.forEach((seg,idx) => { ctx.fillStyle = '#ffb6c1'; ctx.fillRect(seg.x*cellSize, seg.y*cellSize, cellSize-1, cellSize-1); if(idx===0){ ctx.fillStyle = '#ff85a1'; ctx.fillRect(seg.x*cellSize, seg.y*cellSize, cellSize-1, cellSize-1); } }); }
+    function resetGameToLevel(level) { if(moveInterval) clearInterval(moveInterval); gameActive = true; levelCleared = false; gameWin = false; currentLevel = level; score = 0; updateUI(); document.getElementById('levelMessage').innerText = levelData[currentLevel-1].name; snake = [{x:10, y:10},{x:9, y:10},{x:8, y:10}]; direction = 'RIGHT'; nextDirection = 'RIGHT'; generateWordsForLevel(currentLevel); drawCanvas(); startMoveInterval(); }
+    function generateWordsForLevel(level) { let data = levelData[level-1]; let allWords = []; data.correctWords.forEach(w => allWords.push({word:w, type:'correct'})); data.wrongWords.forEach(w => allWords.push({word:w, type:'wrong'})); for(let i=allWords.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); [allWords[i],allWords[j]]=[allWords[j],allWords[i]]; } let occupied = snake.map(s => `${s.x},${s.y}`); let placed = []; for(let w of allWords) { let placedFlag=false; for(let attempt=0;attempt<200;attempt++){ let x = Math.floor(Math.random() * gridSize); let y = Math.floor(Math.random() * gridSize); let key = `${x},${y}`; if(!occupied.includes(key) && !placed.some(p=>p.x===x && p.y===y)) { placed.push({...w, x, y}); occupied.push(key); placedFlag=true; break; } } if(!placedFlag){ for(let i=0;i<gridSize;i++) for(let j=0;j<gridSize;j++){ let key=`${i},${j}`; if(!occupied.includes(key)){ placed.push({...w, x:i, y:j}); occupied.push(key); break; } } } } currentWords = placed; }
+    function startMoveInterval() { if(moveInterval) clearInterval(moveInterval); moveInterval = setInterval(moveSnake, 250); }
+    function moveSnake() { if(!gameActive) return; direction = nextDirection; let head = {...snake[0]}; if(direction === 'RIGHT') head.x++; else if(direction === 'LEFT') head.x--; else if(direction === 'UP') head.y--; else if(direction === 'DOWN') head.y++; if(head.x<0 || head.x>=gridSize || head.y<0 || head.y>=gridSize) { gameLose(); return; } if(snake.some(segment => segment.x===head.x && segment.y===head.y)) { gameLose(); return; } let foodIndex = currentWords.findIndex(f => f.x === head.x && f.y === head.y); if(foodIndex !== -1) { let food = currentWords[foodIndex]; if(food.type === 'correct') { score++; updateUI(); if(eatSound) eatSound.play(); snake.unshift(head); currentWords.splice(foodIndex,1); drawCanvas(); if(score >= totalScoreNeeded) { if(currentLevel === 3) gameWinSuccess(); else { levelCleared = true; gameActive = false; clearInterval(moveInterval); showLevelClearEffect(); } } return; } else { gameLose(); return; } } else { snake.unshift(head); snake.pop(); drawCanvas(); } }
+    function gameLose() { gameActive = false; clearInterval(moveInterval); showLoseInterface(); }
+    function gameWinSuccess() { gameActive = false; clearInterval(moveInterval); gameWin = true; showWinAnimation(); }
+    function updateUI() { document.getElementById('scoreValue').innerText = score; document.getElementById('targetScore').innerText = totalScoreNeeded; document.getElementById('levelValue').innerText = currentLevel; }
+    function drawCanvas() { ctx.clearRect(0,0,snakeCanvas.width,snakeCanvas.height); ctx.strokeStyle = '#aad4e8'; for(let i=0;i<=gridSize;i++){ ctx.beginPath(); ctx.moveTo(i*cellSize,0); ctx.lineTo(i*cellSize,snakeCanvas.height); ctx.stroke(); ctx.moveTo(0,i*cellSize); ctx.lineTo(snakeCanvas.width,i*cellSize); ctx.stroke(); } currentWords.forEach(f => { ctx.fillStyle = '#ffffff'; ctx.fillRect(f.x*cellSize, f.y*cellSize, cellSize-1, cellSize-1); ctx.strokeStyle = '#1e4a76'; ctx.strokeRect(f.x*cellSize, f.y*cellSize, cellSize-1, cellSize-1); ctx.fillStyle = '#1e4a76'; ctx.font = `${cellSize*0.4}px "PingFang SC"`; ctx.fillText(f.word, f.x*cellSize+5, f.y*cellSize+cellSize*0.65); }); snake.forEach((seg,idx) => { ctx.fillStyle = '#ffb6c1'; ctx.fillRect(seg.x*cellSize, seg.y*cellSize, cellSize-1, cellSize-1); if(idx===0){ ctx.fillStyle = '#ff85a1'; ctx.fillRect(seg.x*cellSize, seg.y*cellSize, cellSize-1, cellSize-1); } }); }
+    function showLevelClearEffect() { const msgDiv = document.createElement('div'); msgDiv.innerText = `🎉 恭喜通过${levelData[currentLevel-1].name}！进入下一关 🎉`; msgDiv.style.position = 'fixed'; msgDiv.style.top='40%'; msgDiv.style.left='50%'; msgDiv.style.transform='translate(-50%,-50%)'; msgDiv.style.background='#fff0b5'; msgDiv.style.padding='1rem 2rem'; msgDiv.style.borderRadius='3rem'; msgDiv.style.zIndex='2000'; msgDiv.style.fontWeight='bold'; msgDiv.style.boxShadow='0 4px 20px rgba(0,0,0,0.3)'; msgDiv.style.fontSize='1.5rem'; document.body.appendChild(msgDiv); for(let i=0;i<50;i++){ let petal=document.createElement('div'); petal.innerText='🌸'; petal.style.position='fixed'; petal.style.left=Math.random()*100+'%'; petal.style.top='0%'; petal.style.fontSize='1.5rem'; petal.style.opacity='0.8'; petal.style.transition='all 3s ease'; petal.style.pointerEvents='none'; document.body.appendChild(petal); setTimeout(()=>{ petal.style.top='100%'; petal.style.opacity='0'; setTimeout(()=>petal.remove(),3000); },10); } setTimeout(()=>{ msgDiv.remove(); if(currentLevel<3){ currentLevel++; resetGameToLevel(currentLevel); } },2000); }
+    function showWinAnimation() { const winDiv = document.createElement('div'); winDiv.innerHTML = '🏆 闯关成功！ 🏆<br>🎉 你真棒！ 🎉'; winDiv.style.position='fixed'; winDiv.style.top='40%'; winDiv.style.left='50%'; winDiv.style.transform='translate(-50%,-50%)'; winDiv.style.background='#f4a261'; winDiv.style.color='white'; winDiv.style.padding='2rem 3rem'; winDiv.style.borderRadius='3rem'; winDiv.style.fontSize='2rem'; winDiv.style.fontWeight='bold'; winDiv.style.zIndex='2000'; winDiv.style.textAlign='center'; winDiv.style.boxShadow='0 0 30px gold'; document.body.appendChild(winDiv); for(let i=0;i<100;i++){ let conf=document.createElement('div'); conf.innerText='✨'; conf.style.position='fixed'; conf.style.left=Math.random()*100+'%'; conf.style.top='0%'; conf.style.fontSize='1.8rem'; conf.style.transition='all 3s'; document.body.appendChild(conf); setTimeout(()=>{ conf.style.top='100%'; conf.style.opacity='0'; setTimeout(()=>conf.remove(),3000); },10); } setTimeout(()=>winDiv.remove(),4000); gameActive=false; }
+    function showLoseInterface() { const modal = document.createElement('div'); modal.style.position='fixed'; modal.style.top='0'; modal.style.left='0'; modal.style.width='100%'; modal.style.height='100%'; modal.style.backgroundColor='rgba(0,0,0,0.7)'; modal.style.display='flex'; modal.style.justifyContent='center'; modal.style.alignItems='center'; modal.style.zIndex='3000'; const box = document.createElement('div'); box.style.background='white'; box.style.padding='2rem'; box.style.borderRadius='2rem'; box.style.textAlign='center'; box.innerHTML = `<h2>😢 失败啦！</h2><p>别灰心，继续加油！</p><div style="display:flex; gap:1rem; justify-content:center; margin-top:1rem;"><button id="retryCurrentBtn">🔄 继续游戏 (重玩本关)</button><button id="resetAllBtn">🏠 重来 (回到第一关)</button></div>`; modal.appendChild(box); document.body.appendChild(modal); document.getElementById('retryCurrentBtn')?.addEventListener('click',()=>{ modal.remove(); resetGameToLevel(currentLevel); }); document.getElementById('resetAllBtn')?.addEventListener('click',()=>{ modal.remove(); if(moveInterval) clearInterval(moveInterval); gameStarted=false; gameActive=false; document.getElementById('startGameBtn').style.display='block'; drawStaticPreview(); }); }
+    window.addEventListener('keydown',(e)=>{ if(!gameActive || !gameStarted) return; let key=e.key; if(key==='ArrowUp' && direction!=='DOWN') nextDirection='UP'; else if(key==='ArrowDown' && direction!=='UP') nextDirection='DOWN'; else if(key==='ArrowLeft' && direction!=='RIGHT') nextDirection='LEFT'; else if(key==='ArrowRight' && direction!=='LEFT') nextDirection='RIGHT'; });
+    
+    window.addEventListener('DOMContentLoaded', () => {
+        renderDialogue(); renderVocabNoteList(); renderVocabCards(); renderGrammarExercises(); bindSectionCards(); initNavigation(); initAudioControls(); initVideo();
+        window.snakeUILoaded = false;
+    });
+</script>
+</body>
+</html>
